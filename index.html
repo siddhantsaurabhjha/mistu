@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mistu! ✨</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    
+    <!-- Background Canvas for Interactive Fireworks/Confetti -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Floating Audio Control -->
+    <button id="music-toggle" class="music-btn hidden" aria-label="Toggle Music">
+        <svg class="music-icon icon-play" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <svg class="music-icon icon-mute hidden" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73l6 6L21 20.73 4.27 3zM14 7h4V3h-6v5.18l2 2V7z"/>
+        </svg>
+    </button>
+
+    <!-- SECTION 0: Splash Screen (Intro Screen) -->
+    <section id="splash-screen" class="splash-view active">
+        <div class="stars-overlay"></div>
+        <div class="splash-content">
+            <div class="splash-badge">A Special Message Just For You 🌟</div>
+            <div id="typewriter-text" class="typewriter-container"></div>
+            <button id="btn-begin" class="btn-glow hidden">Tap to Begin 💖</button>
+        </div>
+    </section>
+
+    <!-- MAIN APP CONTAINER -->
+    <main id="app-container" class="hidden">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <span class="logo-accent">Mistu's</span> Special Day 👑
+            </div>
+            <!-- Profile Avatar Trigger -->
+            <button id="profile-trigger" class="profile-avatar-btn" aria-label="View Profile">
+                <img id="avatar-thumbnail" src="profile.jpg" alt="Mistu" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22url(%23g)%22/><defs><linearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 stop-color=%22%23ff2a85%22/><stop offset=%22100%25%22 stop-color=%22%238a2be2%22/></linearGradient></defs><text x=%2250%25%22 y=%2255%25%22 font-family=%22Poppins%22 font-size=%2235%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>M</text></svg>'">
+                <div class="avatar-glow"></div>
+            </button>
+        </header>
+
+        <!-- View 1: Home View (Dashboard Grid) -->
+        <section id="home-view" class="view-panel active">
+            <div class="welcome-banner">
+                <h1 class="glow-text">Happy Birthday Mistuu 💖</h1>
+                <p class="subtitle">Welcome to your little corner of the internet, custom-made for your 13th birthday!</p>
+            </div>
+
+            <!-- Box Navigation Grid -->
+            <div class="nav-grid">
+                
+                <button id="btn-about" class="nav-card card-about">
+                    <div class="card-icon">🪪</div>
+                    <div class="card-info">
+                        <h3>About Her</h3>
+                        <p>Likes, Favorites & Hobbies</p>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </button>
+
+                <button id="btn-timeline" class="nav-card card-timeline">
+                    <div class="card-icon">📸</div>
+                    <div class="card-info">
+                        <h3>Memory Lane</h3>
+                        <p>13 milestones of your life</p>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </button>
+
+                <button id="btn-gift" class="nav-card card-gift">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-info">
+                        <h3>Birthday Gift Letter</h3>
+                        <p>Tap to unwrap a surprise</p>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </button>
+
+                <button id="btn-gallery" class="nav-card card-gallery">
+                    <div class="card-icon">🌸</div>
+                    <div class="card-info">
+                        <h3>My Gallery</h3>
+                        <p>Beautiful moments captured</p>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </button>
+
+                <button id="btn-hbd" class="nav-card card-hbd">
+                    <div class="card-icon">🎉</div>
+                    <div class="card-info">
+                        <h3>Happy Birthday</h3>
+                        <p>Time to blow the candles!</p>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </button>
+
+            </div>
+            
+            <footer class="home-footer">
+                Made with ❤️ by Kunal, Shreyansh, Shorya & Siddhant
+            </footer>
+        </section>
+
+        <!-- SECTION 1: About Her -->
+        <section id="about-section" class="view-panel section-view">
+            <div class="section-header">
+                <h2>About Mistu 🎀</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="about-content">
+                
+                <!-- Quick Info Summary Cards -->
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <span class="stat-emoji">👑</span>
+                        <span class="stat-label">Full Name</span>
+                        <span class="stat-value">Shristi Thakur</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-emoji">🎀</span>
+                        <span class="stat-label">Nickname</span>
+                        <span class="stat-value">Mistu</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-emoji">🎂</span>
+                        <span class="stat-label">Birthday</span>
+                        <span class="stat-value">09/08/2013</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-emoji">📍</span>
+                        <span class="stat-label">Home</span>
+                        <span class="stat-value">Kolkata, WB</span>
+                    </div>
+                </div>
+
+                <!-- Detailed Cards -->
+                <div class="details-accordion">
+                    
+                    <!-- Identity & Family -->
+                    <div class="details-card">
+                        <h3><span class="emoji-heading">🏠</span> Family & Look</h3>
+                        <div class="details-grid">
+                            <div class="detail-item"><strong>Father:</strong> Sumant Thakur</div>
+                            <div class="detail-item"><strong>Mother:</strong> Putul Thakur</div>
+                            <div class="detail-item"><strong>Brothers:</strong> Kunal, Shreyansh, Shorya, Siddhant ❣️</div>
+                            <div class="detail-item"><strong>Favorite Sis:</strong> Laxmi 💞</div>
+                            <div class="detail-item"><strong>Height:</strong> 4'06" (Approx)</div>
+                            <div class="detail-item"><strong>Hair:</strong> Black & Short 💇‍♀️</div>
+                            <div class="detail-item"><strong>Eyes:</strong> Brown 👀</div>
+                            <div class="detail-item"><strong>Skin Tone:</strong> Dark & Beautiful 🫡</div>
+                        </div>
+                    </div>
+
+                    <!-- Favorites List -->
+                    <div class="details-card accent-pink">
+                        <h3><span class="emoji-heading">💖</span> Her absolute Favorites</h3>
+                        <div class="details-grid">
+                            <div class="detail-item"><strong>Fav Persons:</strong> Dadi & Papa 😇</div>
+                            <div class="detail-item"><strong>Colors:</strong> Black 🖤 & Purple 💜</div>
+                            <div class="detail-item"><strong>Food:</strong> Sewai ka Kheer 😋</div>
+                            <div class="detail-item"><strong>Fast Food:</strong> Momos 🥟</div>
+                            <div class="detail-item"><strong>Fruit:</strong> Watermelon 🍉😋</div>
+                            <div class="detail-item"><strong>Cold Drink:</strong> Pepsi 🥤🤤</div>
+                            <div class="detail-item"><strong>Hobbies:</strong> Dancing 💃</div>
+                            <div class="detail-item"><strong>Song:</strong> Ranjheya Ve 🎵💝</div>
+                            <div class="detail-item"><strong>Singer:</strong> Guru Randhawa, Shreya Ghoshal</div>
+                            <div class="detail-item"><strong>Movie:</strong> Tangled 🏰🎦</div>
+                            <div class="detail-item"><strong>Actress:</strong> Shraddha Kapoor ✨</div>
+                            <div class="detail-item"><strong>Cricketers:</strong> Shreyas Iyer, Suryakumar Yadav 🏏</div>
+                            <div class="detail-item"><strong>Mobile Game:</strong> Ludo 🎲</div>
+                            <div class="detail-item"><strong>Outdoor Activity:</strong> Ghumna 🚗</div>
+                            <div class="detail-item"><strong>Bird:</strong> Swan 🦢</div>
+                            <div class="detail-item"><strong>Season:</strong> Winter & Rainy 🌧️❄️</div>
+                            <div class="detail-item"><strong>Fav Place:</strong> Gaon 🏡</div>
+                            <div class="detail-item"><strong>Fav Follower:</strong> Jasmine 🌟</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation (About: 2 buttons - Home, Next) -->
+            <div class="section-nav">
+                <button class="btn-nav btn-home">
+                    <span class="icon">🏠</span> Home
+                </button>
+                <button class="btn-nav btn-next" data-next="timeline">
+                    Next <span class="icon">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Memory Lane (Timeline) -->
+        <section id="timeline-section" class="view-panel section-view">
+            <div class="section-header">
+                <h2>Memory Lane 📸</h2>
+                <p class="section-subtitle">A journey of 13 beautiful photos from childhood to now</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <!-- 13 Timeline Items -->
+                <!-- Item 1 -->
+                <div class="timeline-item left reveal-item">
+                    <div class="timeline-badge">1</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 1.jpg" alt="Childhood Memory 1" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Sweet Little Beginnings</h4>
+                            <p>Where the beautiful story began! So tiny and filled with magic. ✨</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="timeline-item right reveal-item">
+                    <div class="timeline-badge">2</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 2.jpg" alt="Childhood Memory 2" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>First Steps & Toddler Giggles</h4>
+                            <p>Running around the house and spreading smiles to everyone! 👣</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="timeline-item left reveal-item">
+                    <div class="timeline-badge">3</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 3.jpg" alt="Childhood Memory 3" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>The Cute Princess Look</h4>
+                            <p>Ready in beautiful dresses, melting everyone's hearts. 👑</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="timeline-item right reveal-item">
+                    <div class="timeline-badge">4</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 4.jpg" alt="Memory 4" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Sweet Toddler Years</h4>
+                            <p>Playful moments and little mischievous smiles. 🍭</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="timeline-item left reveal-item">
+                    <div class="timeline-badge">5</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 5.jpg" alt="Memory 5" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>First Day at Play School</h4>
+                            <p>Big bag, cute eyes, and new friends. 🎒</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="timeline-item right reveal-item">
+                    <div class="timeline-badge">6</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 6.jpg" alt="Memory 6" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Naughty Little Sister</h4>
+                            <p>Always plotting the next fun adventure with brothers. 🧸</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="timeline-item left reveal-item">
+                    <div class="timeline-badge">7</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 7.jpg" alt="Memory 7" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Bright Sparkly Eyes</h4>
+                            <p>Finding joy in the smallest things of life. 🎈</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="timeline-item right reveal-item">
+                    <div class="timeline-badge">8</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 8.jpg" alt="Memory 8" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Festival Vibes</h4>
+                            <p>Traditional outfits and absolute gorgeousness! 🪔</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 9 -->
+                <div class="timeline-item left reveal-item">
+                    <div class="timeline-badge">9</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 9.jpg" alt="Memory 9" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Our Little Star</h4>
+                            <p>Growing up so fast, yet always our little baby. ⭐</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 10 -->
+                <div class="timeline-item right reveal-item">
+                    <div class="timeline-badge">10</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 10.jpg" alt="Memory 10" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Travel & Explorations</h4>
+                            <p>Loving "Ghumna" and enjoying road trips! 🚗</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 11 -->
+                <div class="timeline-item left reveal-item">
+                    <div class="timeline-badge">11</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 11.jpg" alt="Memory 11" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>School Milestones</h4>
+                            <p>Studying hard and shining bright. 📝</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 12 -->
+                <div class="timeline-item right reveal-item">
+                    <div class="timeline-badge">12</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 12.jpg" alt="Memory 12" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Almost a Teenager!</h4>
+                            <p>Full of confidence, dance, and grace. 💃</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 13 -->
+                <div class="timeline-item left reveal-item">
+                    <div class="timeline-badge">13</div>
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="timeline/image 13.jpg" alt="Memory 13" onerror="handleImageError(this)">
+                        </div>
+                        <div class="timeline-info">
+                            <h4>Happy 13th Birthday!</h4>
+                            <p>Here you are today, gorgeous, smart, and loved by all. Happy Birthday! 🎉💖</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation (Middle: 3 buttons - Prev, Home, Next) -->
+            <div class="section-nav">
+                <button class="btn-nav btn-prev" data-prev="about">
+                    <span class="icon">←</span> Prev
+                </button>
+                <button class="btn-nav btn-home">
+                    <span class="icon">🏠</span> Home
+                </button>
+                <button class="btn-nav btn-next" data-next="gift">
+                    Next <span class="icon">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Birthday Gift & Letter -->
+        <section id="gift-section" class="view-panel section-view">
+            <div class="section-header">
+                <h2>A Special Surprise 🎁</h2>
+                <p class="section-subtitle">Click the gift box to unwrap your birthday letter</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="gift-box-container">
+                
+                <!-- 3D Style Gift Box -->
+                <div class="gift-box-wrapper" id="gift-box-interactive">
+                    <div class="gift-lid"></div>
+                    <div class="gift-box-body"></div>
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <div class="gift-bow"></div>
+                </div>
+
+                <!-- Unwrapped Birthday Letter Container -->
+                <div class="letter-scroll hidden" id="letter-scroll">
+                    <div class="letter-paper">
+                        <div class="letter-header">
+                            <span class="letter-stamp">💌</span>
+                            <h3>Dear Mistuu,</h3>
+                        </div>
+                        <div class="letter-body">
+                            <p>Happy 13th Birthday to the most amazing, dramatic, and wonderful sister in the world! 🎂✨</p>
+                            <p>It feels like just yesterday you were a tiny little baby crying in the cradle, and now you are officially entering your teen years! Time flies, but you will always remain our sweet, cute little Mistu.</p>
+                            <p>Thank you for filling our home with dancing, laughter (and a little bit of drama!). We love watching you dance, play Ludo, demand Momos, and fight with us for the TV remote. Even when you are being mischievous, you bring so much warmth to the family.</p>
+                            <p>May your day be as sweet as <strong>Sewai ka Kheer</strong>, and may you get all the watermelon and Pepsi you want today! 🍉🥤 Keep shining, keep dancing, and never lose that beautiful smile.</p>
+                            <p>Remember that no matter how big you grow, your brothers Kunal, Shreyansh, Shorya, and Siddhant will always be there to support you, protect you, and guide you (and tease you!).</p>
+                            <p class="letter-sign">With infinite love, <br><strong>Kunal, Shreyansh, Shorya & Siddhant 💖</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation (Middle: 3 buttons - Prev, Home, Next) -->
+            <div class="section-nav">
+                <button class="btn-nav btn-prev" data-prev="timeline">
+                    <span class="icon">←</span> Prev
+                </button>
+                <button class="btn-nav btn-home">
+                    <span class="icon">🏠</span> Home
+                </button>
+                <button class="btn-nav btn-next" data-next="gallery">
+                    Next <span class="icon">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Gallery -->
+        <section id="gallery-section" class="view-panel section-view">
+            <div class="section-header">
+                <h2>Mistu's Gallery 🌸</h2>
+                <p class="section-subtitle">Click on any photo to view in full size</p>
+                <div class="divider"></div>
+            </div>
+
+            <!-- Gallery Grid: Supports 15 Photos -->
+            <div class="gallery-grid">
+                
+                <!-- Card 1 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 1.jpg', 'Beautiful Smile ✨')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 1.jpg" alt="Gallery Photo 1" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Beautiful Smile ✨</div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 2.jpg', 'Our Dancing Queen 💃')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 2.jpg" alt="Gallery Photo 2" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Our Dancing Queen 💃</div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 3.jpg', 'Happy & Carefree 🌈')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 3.jpg" alt="Gallery Photo 3" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Happy & Carefree 🌈</div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 4.jpg', 'The Traditional Princess 🥻')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 4.jpg" alt="Gallery Photo 4" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">The Traditional Princess 🥻</div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 5.jpg', 'Cute & Charming 🥰')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 5.jpg" alt="Gallery Photo 5" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Cute & Charming 🥰</div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 6.jpg', 'A Sparkle of Joy ✨')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 6.jpg" alt="Gallery Photo 6" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">A Sparkle of Joy ✨</div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 7.jpg', 'Fabulous 13! 🎂')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 7.jpg" alt="Gallery Photo 7" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Fabulous 13! 🎂</div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 8.jpg', 'Always Shining Bright ⭐')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 8.jpg" alt="Gallery Photo 8" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Always Shining Bright ⭐</div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 9.jpg', 'Mischievous Eyes 😉')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 9.jpg" alt="Gallery Photo 9" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Mischievous Eyes 😉</div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 10.jpg', 'Fun Times 🎡')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 10.jpg" alt="Gallery Photo 10" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Fun Times 🎡</div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 11.jpg', 'Stylish & Smart 😎')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 11.jpg" alt="Gallery Photo 11" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Stylish & Smart 😎</div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 12.jpg', 'Giggle Machine 😆')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 12.jpg" alt="Gallery Photo 12" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Giggle Machine 😆</div>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 13.jpg', 'Lovely Memories 💕')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 13.jpg" alt="Gallery Photo 13" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Lovely Memories 💕</div>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 14.jpg', 'Our Little Treasure 💎')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 14.jpg" alt="Gallery Photo 14" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Our Little Treasure 💎</div>
+                </div>
+
+                <!-- Card 15 -->
+                <div class="gallery-card" onclick="openLightbox('gallery/image 15.jpg', 'Celebrating You! 🎉')">
+                    <div class="gallery-img-container">
+                        <img src="gallery/image 15.jpg" alt="Gallery Photo 15" onerror="handleImageError(this)">
+                    </div>
+                    <div class="gallery-overlay">
+                        <span>View Details 🔍</span>
+                    </div>
+                    <div class="gallery-caption">Celebrating You! 🎉</div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation (Middle: 3 buttons - Prev, Home, Next) -->
+            <div class="section-nav">
+                <button class="btn-nav btn-prev" data-prev="gift">
+                    <span class="icon">←</span> Prev
+                </button>
+                <button class="btn-nav btn-home">
+                    <span class="icon">🏠</span> Home
+                </button>
+                <button class="btn-nav btn-next" data-next="hbd">
+                    Next <span class="icon">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Happy Birthday (Celebration) -->
+        <section id="hbd-section" class="view-panel section-view">
+            <div class="section-header">
+                <h2>Time to Celebrate! 🎂</h2>
+                <p class="section-subtitle">Click the candles on the cake to blow them out and start the party!</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="celebration-container">
+                
+                <!-- Interactive Cake -->
+                <div class="cake-wrapper" id="birthday-cake">
+                    <div class="candle flame-on" id="candle-1">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle flame-on" id="candle-2">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle flame-on" id="candle-3">
+                        <div class="flame"></div>
+                    </div>
+                    
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+                    <div class="plate"></div>
+                </div>
+
+                <!-- Blowing instructions & Congrats -->
+                <div class="celebration-info">
+                    <h3 id="cake-instruction" class="pulse-text">🎂 Click the candles to blow!</h3>
+                    <div id="congrats-message" class="hidden congrats-anim">
+                        <h2 class="neon-pink-text">Happy Birthday Mistu! 🎉🎈</h2>
+                        <p>May all your dreams, your love for dancing, momos, and Ludo come true! Enjoy the fireworks!</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation (Last: 2 buttons - Prev, Home) -->
+            <div class="section-nav">
+                <button class="btn-nav btn-prev" data-prev="gallery">
+                    <span class="icon">←</span> Prev
+                </button>
+                <button class="btn-nav btn-home">
+                    <span class="icon">🏠</span> Home
+                </button>
+            </div>
+        </section>
+
+        <!-- PROFILE VIEW MODAL -->
+        <div id="profile-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-card">
+                <button id="profile-close-btn" class="modal-close" aria-label="Close Profile">×</button>
+                
+                <div class="profile-pic-container">
+                    <img id="profile-avatar-big" src="profile.jpg" alt="Shristi Thakur" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22url(%23g)%22/><defs><linearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 stop-color=%22%23ff2a85%22/><stop offset=%22100%25%22 stop-color=%22%238a2be2%22/></linearGradient></defs><text x=%2250%25%22 y=%2255%25%22 font-family=%22Poppins%22 font-size=%2235%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>M</text></svg>'">
+                    <div class="profile-pic-ring"></div>
+                </div>
+
+                <h2 class="profile-name">Shristi Thakur</h2>
+                <div class="profile-dob">Born on August 9th, 2013 🎂</div>
+                
+                <div class="profile-badge-row">
+                    <span class="profile-badge">Nickname: Mistu</span>
+                    <span class="profile-badge">Age: 13</span>
+                </div>
+
+                <div class="profile-message">
+                    Happy Birthday Didi ❤️
+                </div>
+
+                <button id="profile-modal-back" class="btn-profile-back">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- LIGHTBOX MODAL FOR GALLERY -->
+        <div id="lightbox-modal" class="modal-overlay hidden" onclick="closeLightbox()">
+            <div class="lightbox-content" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeLightbox()">×</button>
+                <img id="lightbox-img" src="" alt="Lightbox View">
+                <div id="lightbox-caption" class="lightbox-caption"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
